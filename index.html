@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inkåleisn - Fjærland</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #F9F8F4;
+            --text-color: #2C3E38;
+            --accent-color: #D67A50;
+            --white: #ffffff;
+            --light-grey: #e0e0e0;
+            --header-height: 80px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 700; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        header {
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background-color: rgba(249, 248, 244, 0.95);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: var(--header-height);
+        }
+
+        header.scrolled {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 5px 40px;
+            background-color: rgba(249, 248, 244, 0.98);
+        }
+
+        .logo-img {
+            height: 55px;
+            width: auto;
+            transition: height 0.3s ease;
+        }
+        header.scrolled .logo-img { height: 45px; }
+
+        nav ul { display: flex; list-style: none; gap: 25px; }
+        nav a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            font-weight: 500;
+            position: relative;
+        }
+        nav a:hover { color: var(--accent-color); }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+        nav a:hover::after { width: 100%; }
+
+        .cta-button {
+            background-color: var(--text-color);
+            color: var(--white);
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        .cta-button:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(214, 122, 80, 0.3);
+        }
+
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('IMG_5949.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            padding: 20px;
+            padding-top: var(--header-height);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.3);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.8s;
+        }
+
+        .hero-btn {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.2s;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1.1s;
+        }
+        .hero-btn:hover { transform: scale(1.05); }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section { padding: 90px 10%; }
+        .section-title { font-size: 2.5rem; margin-bottom: 15px; text-align: center; }
+        .section-subtitle { text-align: center; max-width: 600px; margin: 0 auto 60px auto; color: #666; font-style: italic; }
+
+        #meny {
+            background-image: linear-gradient(rgba(249, 248, 244, 0.85), rgba(249, 248, 244, 0.85)), url('IMG_6637.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .menu-grid-text {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .menu-category h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--text-color);
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .menu-list { list-style: none; }
+        .menu-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+        .menu-list li:hover { transform: translateX(5px); }
+
+        .dish-name { font-weight: 500; padding-right: 10px; background-color: transparent; z-index: 1; }
+        .dish-dots { flex-grow: 1; border-bottom: 1px dotted #888; margin: 0 10px; position: relative; top: -5px; opacity: 0.6; }
+        .dish-price { font-weight: 600; color: var(--accent-color); padding-left: 10px; background-color: transparent; z-index: 1; }
+
+        .menu-opening-hours {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .book-container { position: relative; }
+
+        .book-scroller {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 25px;
+            padding: 20px 0 40px 0;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .book-scroller::-webkit-scrollbar { display: none; }
+
+        .book-card {
+            flex: 0 0 240px;
+            scroll-snap-align: start;
+            background: #fff;
+            padding: 25px;
+            border: 1px solid #eee;
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .book-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+
+        .book-cover {
+            width: 100%;
+            height: 280px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .book-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .book-card:hover .book-cover img { transform: scale(1.05); }
+
+        .price-tag {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+        .price-rent { color: var(--accent-color); }
+
+        .scroll-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--white);
+            border: 1px solid #ddd;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+        }
+        .scroll-btn:hover { background: var(--accent-color); color: white; border-color: var(--accent-color); }
+        .scroll-left { left: -20px; }
+        .scroll-right { right: -20px; }
+
+        .history-section { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .history-text h2 { margin-bottom: 20px; }
+        .history-text p { margin-bottom: 15px; }
+
+        .activity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .activity-card {
+            background: #fff;
+            border-left: 4px solid var(--accent-color);
+            padding: 30px;
+            transition: 0.3s;
+            cursor: default;
+        }
+        .activity-card:hover { background: #fffcf9; transform: translateY(-3px); }
+        .activity-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .activity-card p { font-size: 0.95rem; color: #555; margin-bottom: 15px; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .gallery-item:hover { transform: scale(1.02); filter: brightness(1.1); }
+        .gallery-item img { width: 100%; height: 250px; object-fit: cover; display: block; }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox.active { display: flex; animation: fadeIn 0.3s; }
+        .lightbox-img { max-width: 90%; max-height: 90vh; border-radius: 4px; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .text-content blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: var(--accent-color);
+            margin: 20px 0;
+            border-left: 2px solid var(--accent-color);
+            padding-left: 20px;
+        }
+
+        footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            padding: 60px 10%;
+            text-align: center;
+        }
+        footer p { opacity: 0.7; font-size: 0.9rem; }
+
+        .footer-logo {
+            height: 90px;
+            width: auto;
+            margin: 0 auto 25px auto;
+            filter: none;
+            opacity: 1;
+        }
+
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.5rem; }
+
+            .hamburger { display: block; color: var(--text-color); z-index: 1001; }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: white;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                transition: right 0.3s ease;
+                padding-top: 100px;
+                display: flex;
+                justify-content: center;
+            }
+            nav.active { right: 0; }
+            nav ul { flex-direction: column; align-items: center; gap: 30px; }
+            nav a { font-size: 1.2rem; }
+
+            .history-section, .about-grid { grid-template-columns: 1fr; }
+            header { padding: 10px 20px; }
+            section { padding: 60px 5%; }
+            .menu-grid-text { gap: 40px; }
+            .scroll-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <a href="#" class="logo">
+            <img src="logo.png" alt="Inkåleisn Logo" class="logo-img">
+        </a>
+
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+        <nav id="navbar">
+            <ul>
+                <li><a href="#meny" onclick="toggleMenu()">Meny</a></li>
+                <li><a href="#bokhylla" onclick="toggleMenu()">Bokhylla</a></li>
+                <li><a href="#opplevelser" onclick="toggleMenu()">Opplevelser</a></li>
+                <li><a href="#historie" onclick="toggleMenu()">Historien</a></li>
+                <li><a href="#galleri" onclick="toggleMenu()">Galleri</a></li>
+                <li><a href="#eier" onclick="toggleMenu()">Magnus</a></li>
+            </ul>
+        </nav>
+        <a href="#kontakt" class="cta-button">Finn oss</a>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>INKÅLEISN. På et vis.</h1>
+            <p>Kaffe. Bøker. Fjord. Hjem.<br>Din moderne møteplass, innerst i Sognefjorden.</p>
+            <a href="#meny" class="hero-btn">Se Menyen</a>
+        </div>
+    </div>
+
+    <section id="meny">
+        <h2 class="section-title">Kaffiståva Meny</h2>
+        <p class="section-subtitle">Enkel servering, laget med kjærlighet.</p>
+
+        <div class="menu-grid-text">
+            <div class="menu-category">
+                <h3>Kaffe</h3>
+                <ul class="menu-list">
+                    <li><span class="dish-name">Svart Kaffe</span><span class="dish-dots"></span><span class="dish-price">40,-</span></li>
+                    <li><span class="dish-name">Cappuccino</span><span class="dish-dots"></span><span class="dish-price">45,-</span></li>
+                    <li><span class="dish-name">Cafe Latte</span><span class="dish-dots"></span><span class="dish-price">40,-</span></li>
+                    <li><span class="dish-name">Espresso</span><span class="dish-dots"></span><span class="dish-price">30,-</span></li>
+                    <li><span class="dish-name">Brekaffi (Iskaffe)</span><span class="dish-dots"></span><span class="dish-price">30,-</span></li>
+                </ul>
+            </div>
+            <div class="menu-category">
+                <h3>Bakevarer</h3>
+                <ul class="menu-list">
+                    <li><span class="dish-name">Muffins</span><span class="dish-dots"></span><span class="dish-price">35,-</span></li>
+                    <li><span class="dish-name">Cookie</span><span class="dish-dots"></span><span class="dish-price">35,-</span></li>
+                    <li><span class="dish-name">Ostekake</span><span class="dish-dots"></span><span class="dish-price">55,-</span></li>
+                    <li><span class="dish-name">Brownie</span><span class="dish-dots"></span><span class="dish-price">55,-</span></li>
+                    <li><span class="dish-name">Vaffel</span><span class="dish-dots"></span><span class="dish-price">40,-</span></li>
+                </ul>
+            </div>
+            <div class="menu-category">
+                <h3>Drikke</h3>
+                <ul class="menu-list">
+                    <li><span class="dish-name">Brus</span><span class="dish-dots"></span><span class="dish-price"></span></li>
+                    <li><span class="dish-name">Saft</span><span class="dish-dots"></span><span class="dish-price"></span></li>
+                    <li><span class="dish-name">Øl på fat (Frydenlund)</span><span class="dish-dots"></span><span class="dish-price"></span></li>
+                    <li><span class="dish-name">Frydenlund Juicy IPA</span><span class="dish-dots"></span><span class="dish-price"></span></li>
+                </ul>
+            </div>
+            <div class="menu-category">
+                <h3>Smørbrød & Toast</h3>
+                <ul class="menu-list">
+                    <li><span class="dish-name">Laksesmørbrød m/ egg</span><span class="dish-dots"></span><span class="dish-price">85,-</span></li>
+                    <li><span class="dish-name">Ost og skinke smørbrød</span><span class="dish-dots"></span><span class="dish-price">75,-</span></li>
+                    <li><span class="dish-name">Toast m/ pesto</span><span class="dish-dots"></span><span class="dish-price">90,-</span></li>
+                    <li><span class="dish-name">Toast m/ pepperoni</span><span class="dish-dots"></span><span class="dish-price">110,-</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="menu-opening-hours">
+            <h3>Åpningstider</h3>
+            <p style="font-size: 1.2rem; margin-top: 10px;">11:30 – 19:30</p>
+        </div>
+    </section>
+
+    <section id="bokhylla" style="background-color: #fff;">
+        <h2 class="section-title">Kokebokhylla</h2>
+        <p class="section-subtitle">Bli inspirert til middagen. Bla i bøkene til kaffen, eller kjøp dem med hjem.</p>
+
+        <div class="book-container">
+            <button class="scroll-btn scroll-left" onclick="scrollBooks(-300)">&#10094;</button>
+            <button class="scroll-btn scroll-right" onclick="scrollBooks(300)">&#10095;</button>
+
+            <div class="book-scroller" id="bookScroller">
+                <div class="book-card">
+                    <div class="book-cover"><img src="https://placehold.co/400x560/2C3E38/ffffff?text=Salt+Fat%0AAcid+Heat" alt="Salt Fat Acid Heat"></div>
+                    <h3>Samin Nosrat</h3>
+                    <p style="font-size:0.8rem; color:#666;">Salt, Fat, Acid, Heat</p>
+                    <div class="price-tag"><span class="price-rent">Lese: 25,-</span><span class="price-buy">Kjøp: 250,-</span></div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover"><img src="https://placehold.co/400x560/2C3E38/ffffff?text=Hellstrøms%0AHemmeligheter" alt="Hellstrøm"></div>
+                    <h3>Eyvind Hellstrøm</h3>
+                    <p style="font-size:0.8rem; color:#666;">Hellstrøms Hemmeligheter</p>
+                    <div class="price-tag"><span class="price-rent">Lese: 30,-</span><span class="price-buy">Kjøp: 190,-</span></div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover"><img src="https://placehold.co/400x560/2C3E38/ffffff?text=Greenfeast" alt="Greenfeast"></div>
+                    <h3>Nigel Slater</h3>
+                    <p style="font-size:0.8rem; color:#666;">Greenfeast: Vår, Sommer</p>
+                    <div class="price-tag"><span class="price-rent">Lese: 25,-</span><span class="price-buy">Kjøp: 220,-</span></div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover"><img src="https://placehold.co/400x560/2C3E38/ffffff?text=Heimelaga" alt="Vestlandsmat"></div>
+                    <h3>Vestlandsmat</h3>
+                    <p style="font-size:0.8rem; color:#666;">Heimelaga</p>
+                    <div class="price-tag"><span class="price-rent">Lese: 20,-</span><span class="price-buy">Kjøp: 150,-</span></div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover"><img src="https://placehold.co/400x560/2C3E38/ffffff?text=Tartine%0ABread" alt="Tartine Bread"></div>
+                    <h3>Chad Robertson</h3>
+                    <p style="font-size:0.8rem; color:#666;">Tartine Bread</p>
+                    <div class="price-tag"><span class="price-rent">Lese: 35,-</span><span class="price-buy">Kjøp: 350,-</span></div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover"><img src="https://placehold.co/400x560/2C3E38/ffffff?text=Jerusalem" alt="Jerusalem"></div>
+                    <h3>Ottolenghi</h3>
+                    <p style="font-size:0.8rem; color:#666;">Jerusalem</p>
+                    <div class="price-tag"><span class="price-rent">Lese: 40,-</span><span class="price-buy">Kjøp: 290,-</span></div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover"><img src="https://placehold.co/400x560/2C3E38/ffffff?text=Enkel+Mat" alt="Enkel Mat"></div>
+                    <h3>Andreas Viestad</h3>
+                    <p style="font-size:0.8rem; color:#666;">Enkel Mat</p>
+                    <div class="price-tag"><span class="price-rent">Lese: 20,-</span><span class="price-buy">Kjøp: 180,-</span></div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover"><img src="https://placehold.co/400x560/2C3E38/ffffff?text=Bare+Bra+Mat" alt="Bare Bra Mat"></div>
+                    <h3>Kokkelauget</h3>
+                    <p style="font-size:0.8rem; color:#666;">Bare Bra Mat</p>
+                    <div class="price-tag"><span class="price-rent">Lese: 20,-</span><span class="price-buy">Kjøp: 100,-</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="opplevelser">
+        <h2 class="section-title">Ting å gjøre i Fjærland</h2>
+        <p class="section-subtitle">Når du først er her – opplev det beste bygda har å by på.</p>
+
+        <div class="activity-grid">
+            <div class="activity-card">
+                <h3>🏔️ Flatbrehytta</h3>
+                <p>Ta turen opp til Flatbrehytta for en spektakulær utsikt over fjorden og breen. En krevende, men uforglemmelig tur.</p>
+            </div>
+            <div class="activity-card">
+                <h3>❄️ Brevasshytta & Breen</h3>
+                <p>Kom tett på naturen. Se de mektige brearmene og ta en velfortjent pause på Brevasshytta.</p>
+            </div>
+            <div class="activity-card">
+                <h3>🔥 Badstue ved Fjorden</h3>
+                <p>Etter turen anbefaler vi en dampende varm badstue hos <strong>Fjærland Guiding</strong>. Et must for slitne muskler.</p>
+            </div>
+            <div class="activity-card">
+                <h3>✂️ Mundal Frisør</h3>
+                <p>Trenger du en stuss? Besøk den lokale frisøren i Mundal for en hyggelig prat og en fresh sveis.</p>
+            </div>
+            <div class="activity-card">
+                <h3>📚 Den Norske Bokbyen</h3>
+                <p>Gå på skattejakt i kilometervis med hyller. Bokbyen i Fjærland er verdenskjent – start gjerne turen her hos oss.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="historie" style="background-color: #fff;">
+        <div class="history-section">
+            <div class="history-text">
+                <h2>Et nytt kapittel, samme grunnmur</h2>
+                <p>Før Inkåleisn, før Kaffistova, var dette huset bygdas livsnerve: <strong>Krambui</strong>. Det var her folk møttes for å handle, slå av en prat og dele nyheter fra bygda.</p>
+                <p>Da vi overtok etter campingen, ønsket vi å hente frem igjen sjelen i bygget. Vi har ryddet vekk det tunge og slitte, og latt arven skinne gjennom i et minimalistisk design.</p>
+                <p>Du vil se gamle krambu-vekter og historiske detaljer i hyllene våre – et stille nikk til fortiden, mens vi serverer deg byens fresheste kaffe.</p>
+            </div>
+            <div class="history-img">
+                <img src="inkålesin.png" alt="Det gamle Krambui huset" style="border-radius: 4px; height: 100%; object-fit: cover;">
+            </div>
+        </div>
+    </section>
+
+    <section id="galleri">
+        <h2 class="section-title">Øyeblikk fra Fjorden</h2>
+        <p class="section-subtitle">Klikk på bildene for å se dem større.</p>
+
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox('IMG_5950.jpg')"><img src="IMG_5950.jpg" alt="Fjord"></div>
+            <div class="gallery-item" onclick="openLightbox('IMG_5960.jpg')"><img src="IMG_5960.jpg" alt="Fjell"></div>
+            <div class="gallery-item" onclick="openLightbox('IMG_5966.jpg')"><img src="IMG_5966.jpg" alt="Skog"></div>
+            <div class="gallery-item" onclick="openLightbox('IMG_5968.jpg')"><img src="IMG_5968.jpg" alt="Natur"></div>
+            <div class="gallery-item" onclick="openLightbox('IMG_5973.jpg')"><img src="IMG_5973.jpg" alt="Aktivitet"></div>
+            <div class="gallery-item" onclick="openLightbox('IMG_5977.jpg')"><img src="IMG_5977.jpg" alt="Bre"></div>
+        </div>
+    </section>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="Valgt galleri-bilde">
+    </div>
+
+    <section id="eier">
+        <div class="about-grid">
+            <div class="about-img">
+                <img src="IMG_5973.JPG" alt="Stemningsbilde fra Inkåleisn" style="max-height: 500px; width: 100%; object-fit: cover; border-radius: 4px;">
+            </div>
+            <div class="text-content">
+                <h2>Fra Tøyen til Fjærland</h2>
+                <p>Hei, jeg er Magnus Tjugum Frogner. Jeg har byttet Oslos pulserende Tøyen mot Sognefjordens majestetiske ro. Men Fjærland er ikke ukjent; det har vært mitt faste sommerlandskap siden barndommen.</p>
+                <blockquote>"Inkåleisn betyr at vi får det til – på en eller annen måte."</blockquote>
+                <p>Målet er å forene det beste fra to verdener: den effektive og freshe stilen jeg kjenner fra bylivet, med den rolige, autentiske varmen som sitter i veggene på den gamle krambua.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontakt">
+        <img src="logo.png" alt="Inkåleisn Logo" class="footer-logo">
+
+        <h3>INKÅLEISN</h3>
+        <p>Mundal, 6848 Fjærland</p>
+        <p>Åpent hver dag 10:00 - 18:00</p>
+        <br>
+        <p style="font-size: 0.8rem;">© 2025 Inkåleisn. Bygget inkåleisn.</p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function () {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        function toggleMenu() {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('active');
+        }
+
+        function scrollBooks(distance) {
+            const container = document.getElementById('bookScroller');
+            container.scrollBy({ left: distance, behavior: 'smooth' });
+        }
+
+        function openLightbox(imageSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = imageSrc;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+        }
+    </script>
+
+</body>
+</html>
